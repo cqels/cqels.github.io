@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cqels.github.io/sitemap.xml

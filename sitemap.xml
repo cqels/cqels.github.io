@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://cqels.github.io/</loc>
+  </url>
+  <url>
+    <loc>https://cqels.github.io/docs</loc>
+  </url>
+  <url>
+    <loc>https://cqels.github.io/docs/getting-started</loc>
+  </url>
+  <url>
+    <loc>https://cqels.github.io/docs/cqels-ql</loc>
+  </url>
+  <url>
+    <loc>https://cqels.github.io/docs/examples</loc>
+  </url>
+  <url>
+    <loc>https://cqels.github.io/docs/architecture</loc>
+  </url>
+  <url>
+    <loc>https://cqels.github.io/ecosystem</loc>
+  </url>
+  <url>
+    <loc>https://cqels.github.io/research</loc>
+  </url>
+</urlset>
