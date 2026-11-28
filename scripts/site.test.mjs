@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-import {createProjectContent, release} from '../assets/project-content.js';
+import {createProjectContent, javaRelease, rustRelease} from '../assets/project-content.js';
 import {routes} from './generate-pages.mjs';
 
 // Exercise every content component without adding a production dependency.
@@ -42,7 +42,8 @@ test('every route has a static entry point, canonical URL, assets and router reg
   }
   assert(!bundle.includes('2.0.0-alpha.16'));
   assert(!bundle.includes('configure GitHub Packages authentication'));
-  assert(bundle.includes(release));
+  assert(bundle.includes(`Java ${javaRelease} · Rust ${rustRelease}`), 'hero badge names both releases');
+  assert(bundle.includes(`CQELS4J ${javaRelease}`), 'query-language limitations name the Java release');
 });
 test('JavaScript entry points pass syntax validation', () => {
   for (const file of ['assets/index-ecosystem-20260912.js', 'assets/project-content.js', 'scripts/generate-pages.mjs']) execFileSync(process.execPath, ['--check', file]);
