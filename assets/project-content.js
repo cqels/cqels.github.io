@@ -1,6 +1,8 @@
 // Readable content layer for the existing, precompiled React site.
 // Sources checked 2026-09-12: upstream READMEs, getting-started guides and AAAI paper.
-export const release = '2.0.0-alpha.20';
+// Java content rechecked 2026-11-28 against CQELS4J v2.0.0-alpha.22. Rust has no alpha.22 release, so it stays on its own pin.
+export const javaRelease = '2.0.0-alpha.22';
+export const rustRelease = '2.0.0-alpha.20';
 const java = 'https://github.com/cqels/CQELS4J';
 const rust = 'https://github.com/cqels/CQELS-RS';
 const ssr = 'https://github.com/cqels/ssr-aaai21';
@@ -15,7 +17,7 @@ export function createProjectContent(React, Layout, Link, CodeBlock) {
   const code = (language, value) => h(CodeBlock, {language, code: value});
   const section = (id, title, ...children) => h('section', {id, className: 'cq-section'}, h('h2', null, title), ...children);
   const note = text => h('aside', {className: 'cq-note'}, text);
-  const source = (label, href) => h('p', {className: 'cq-source'}, 'Checked 12 September 2026 · ', link(label, href));
+  const source = (label, href, checked = '12 September 2026') => h('p', {className: 'cq-source'}, 'Checked ' + checked + ' · ', link(label, href));
   const cards = () => h('div', {className: 'cq-project-grid'},
     ...[
       ['java', 'JAVA / JVM', 'CQELS4J', 'Embed continuous queries in Java applications. Start with Maven, fleet telemetry examples, and optional reasoning, validation and spatial modules.', '/docs/getting-started', 'Java guide', 'JDK 17+ · Maven 3.8+'],
@@ -51,22 +53,22 @@ export function createProjectContent(React, Layout, Link, CodeBlock) {
   <dependency>
     <groupId>org.cqels</groupId>
     <artifactId>cqels-engine</artifactId>
-    <version>${release}</version>
+    <version>${javaRelease}</version>
   </dependency>
 </dependencies>`)),
       section('examples', '2. Run your first continuous query', code('bash', 'git clone https://github.com/cqels/CQELS4J.git\ncd CQELS4J/playground\nmvn -q compile exec:java -Dexec.mainClass=org.cqels.playground.basics.HelloCqels'), p('HelloCqels creates an in-memory stream and reports battery readings below 20%. The bundled data triggers alerts for 18.5% and 12.0%. No database or external service is required.'), links([['Browse Java examples', '/docs/examples'], ['First query walkthrough', java + '/blob/master/GETTING_STARTED.md#5-your-first-query-explained']])),
       section('modules', '3. Navigate the Java distribution', p('cqels-engine is the entry point. Optional modules include cqels-reasoning-rete (RDFS/OWL), cqels-shacl (validation), cqels-geo (GeoSPARQL), cqels-asp (Answer-Set Programming), cqels-storage-* (persistence), and cqels-functions-ext (extension functions). Keep modules on the same version.'),
-        links([['Architecture', '/docs/architecture'], ['Query specification', java + '/blob/master/CQELS-QL_SPEC.md'], ['CDSP mapping', java + '/blob/master/CDSP_MAPPING.md'], ['MCP server', java + '/tree/master/mcp-server'], ['Release ' + release, java + '/releases/tag/v' + release], ['Supply-chain verification', java + '/blob/master/SUPPLY_CHAIN.md']])),
-      section('limitations', 'Know the alpha boundaries', p('In this release, REPLACE() can leave a variable unbound, and reasoning rules do not read the background graph: push ontology statements onto the stream at startup. Property paths are rejected at registration. MINUS is rejected with a hint to use FILTER NOT EXISTS; named windows are not yet executed.'), links([['Current limitations and workarounds', java + '/blob/master/GETTING_STARTED.md#6-known-limitations-on-this-release']])), source('CQELS4J getting-started guide', java + '/blob/master/GETTING_STARTED.md'));
+        links([['Architecture', '/docs/architecture'], ['Query specification', java + '/blob/master/CQELS-QL_SPEC.md'], ['CDSP mapping', java + '/blob/master/CDSP_MAPPING.md'], ['MCP server', java + '/tree/master/mcp-server'], ['Release ' + javaRelease, java + '/releases/tag/v' + javaRelease], ['Supply-chain verification', java + '/blob/master/SUPPLY_CHAIN.md']])),
+      section('limitations', 'Know the alpha boundaries', p('In this release, REPLACE() can leave a variable unbound, and reasoning rules do not read the background graph: push ontology statements onto the stream at startup. Property paths are rejected at registration. MINUS is rejected with a hint to use FILTER NOT EXISTS; named windows are not yet executed.'), links([['Current limitations and workarounds', java + '/blob/master/GETTING_STARTED.md#6-known-limitations-on-this-release']])), source('CQELS4J getting-started guide', java + '/blob/master/GETTING_STARTED.md', '28 November 2026'));
   }
   function Rust() {
-    return page('RUST / ' + release, 'Getting started with CQELS-RS', 'The Rust distribution of the CQELS continuous query engine for RDF and graph streams.', [['install', 'Install crates'], ['examples', 'Run examples'], ['capabilities', 'Capabilities'], ['navigation', 'Crates & documentation'], ['mcp', 'MCP & releases']],
+    return page('RUST / ' + rustRelease, 'Getting started with CQELS-RS', 'The Rust distribution of the CQELS continuous query engine for RDF and graph streams.', [['install', 'Install crates'], ['examples', 'Run examples'], ['capabilities', 'Capabilities'], ['navigation', 'Crates & documentation'], ['mcp', 'MCP & releases']],
       section('install', '1. Choose crates or a server', p('For application development, use Rust 1.85+ and Cargo. For a standalone MCP server, download a platform-specific binary from the release page; a source build is not required.'), note('The public CQELS-RS repository is an artifact proxy: it provides documentation, examples, release metadata and verification guidance. It does not contain the engine workspace or implementation source.'),
         code('toml', `[dependencies]
-cqels-model = "=${release}"
-cqels-core = "=${release}"
-cqels-engine = "=${release}"
-cqels-reasoning = "=${release}"
+cqels-model = "=${rustRelease}"
+cqels-core = "=${rustRelease}"
+cqels-engine = "=${rustRelease}"
+cqels-reasoning = "=${rustRelease}"
 tokio = { version = "1", features = ["full"] }
 futures = "0.3"`), p('Keep all CQELS crates on the same release. The exact-version pins above make that selection explicit.')),
       section('examples', '2. Run the public examples', code('bash', 'git clone https://github.com/cqels/CQELS-RS.git\ncd CQELS-RS\ncargo run --manifest-path examples/Cargo.toml --bin query-language\ncargo run --manifest-path examples/Cargo.toml --bin windowing\ncargo run --manifest-path examples/Cargo.toml --bin cep\ncargo run --manifest-path examples/Cargo.toml --bin reasoning'),
@@ -79,7 +81,7 @@ futures = "0.3"`), p('Keep all CQELS crates on the same release. The exact-versi
       ].map(([name, desc]) => h('div', {key: name}, h('code', null, name), p(desc)))),
         note('The docs.rs API links listed upstream returned 404 when checked on 12 September 2026. Use the public example source and getting-started guide below while hosted API documentation is unavailable.'),
         links([['Example source', rust + '/tree/main/examples/src'], ['Upstream API guidance', rust + '/blob/main/GETTING_STARTED.md#rust-libraries'], ['CQELS-QL specification', rust + '/blob/main/CQELS-QL_SPEC.md'], ['Distribution README', rust]])),
-      section('mcp', '5. Run CQELS through MCP', p('Download the cqels-mcp archive for your platform, verify its adjacent SHA256 checksum and follow SUPPLY_CHAIN.md before extracting and running the binary. Standard input/output is the default transport; Streamable HTTP is opt-in via CQELS_MCP_TRANSPORT=http. See the server guide for configuration.'), links([['Release ' + release, rust + '/releases/tag/v' + release], ['MCP server guide', rust + '/blob/main/mcp-server/README.md'], ['Verify artifacts', rust + '/blob/main/SUPPLY_CHAIN.md']])), source('CQELS-RS README', rust));
+      section('mcp', '5. Run CQELS through MCP', p('Download the cqels-mcp archive for your platform, verify its adjacent SHA256 checksum and follow SUPPLY_CHAIN.md before extracting and running the binary. Standard input/output is the default transport; Streamable HTTP is opt-in via CQELS_MCP_TRANSPORT=http. See the server guide for configuration.'), links([['Release ' + rustRelease, rust + '/releases/tag/v' + rustRelease], ['MCP server guide', rust + '/blob/main/mcp-server/README.md'], ['Verify artifacts', rust + '/blob/main/SUPPLY_CHAIN.md']])), source('CQELS-RS README', rust));
   }
   function ResearchFeature() {
     return h('section', {className: 'cq-content cq-research-feature'}, h('span', {className: 'cq-eyebrow'}, 'DOWNSTREAM / AAAI 2021'), h('h2', null, 'Neural-symbolic stream fusion'), p('SSR connects stream reasoning with neural-symbolic research. The AAAI 2021 paper describes fusion pipelines expressed through logic rules with learnable weights; the public SSR-AAAI21 repository provides a fixed-input demonstration artifact.'), links([['Explore the SSR demo', '/docs/ssr-aaai21'], ['Read the paper', paper], ['Browse the artifact', ssr]]));
