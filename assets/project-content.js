@@ -1,7 +1,7 @@
 // Readable content layer for the existing, precompiled React site.
 // Sources checked 2026-09-12: upstream READMEs, getting-started guides and AAAI paper.
-// Java content rechecked 2026-11-28 against CQELS4J v2.0.0-alpha.22. Rust has no alpha.22 release, so it stays on its own pin.
-export const javaRelease = '2.0.0-alpha.22';
+// Java content rechecked 2026-12-02 against CQELS4J v2.0.0-alpha.23. Rust stays on its own pin.
+export const javaRelease = '2.0.0-alpha.23';
 export const rustRelease = '2.0.0-alpha.20';
 const java = 'https://github.com/cqels/CQELS4J';
 const rust = 'https://github.com/cqels/CQELS-RS';
@@ -59,7 +59,7 @@ export function createProjectContent(React, Layout, Link, CodeBlock) {
       section('examples', '2. Run your first continuous query', code('bash', 'git clone https://github.com/cqels/CQELS4J.git\ncd CQELS4J/playground\nmvn -q compile exec:java -Dexec.mainClass=org.cqels.playground.basics.HelloCqels'), p('HelloCqels creates an in-memory stream and reports battery readings below 20%. The bundled data triggers alerts for 18.5% and 12.0%. No database or external service is required.'), links([['Browse Java examples', '/docs/examples'], ['First query walkthrough', java + '/blob/master/GETTING_STARTED.md#5-your-first-query-explained']])),
       section('modules', '3. Navigate the Java distribution', p('cqels-engine is the entry point. Optional modules include cqels-reasoning-rete (RDFS/OWL), cqels-shacl (validation), cqels-geo (GeoSPARQL), cqels-asp (Answer-Set Programming), cqels-storage-* (persistence), and cqels-functions-ext (extension functions). Keep modules on the same version.'),
         links([['Architecture', '/docs/architecture'], ['Query specification', java + '/blob/master/CQELS-QL_SPEC.md'], ['CDSP mapping', java + '/blob/master/CDSP_MAPPING.md'], ['MCP server', java + '/tree/master/mcp-server'], ['Release ' + javaRelease, java + '/releases/tag/v' + javaRelease], ['Supply-chain verification', java + '/blob/master/SUPPLY_CHAIN.md']])),
-      section('limitations', 'Know the alpha boundaries', p('In this release, REPLACE() can leave a variable unbound, and reasoning rules do not read the background graph: push ontology statements onto the stream at startup. Property paths are rejected at registration. MINUS is rejected with a hint to use FILTER NOT EXISTS; named windows are not yet executed.'), links([['Current limitations and workarounds', java + '/blob/master/GETTING_STARTED.md#6-known-limitations-on-this-release']])), source('CQELS4J getting-started guide', java + '/blob/master/GETTING_STARTED.md', '28 November 2026'));
+      section('limitations', 'Know the alpha boundaries', p('In this release, reasoning rules do not read the background graph: push ontology statements onto the stream at startup. = and != ignore a language tag, GROUP BY merges keys that differ only in their tag, and MIN, MAX and ORDER BY compare durations as text. A triple in FILTER NOT EXISTS or OPTIONAL whose subject is not yet bound never matches. Property paths run only inside the STREAM block of a single-stream query. MINUS is rejected with a hint to use FILTER NOT EXISTS; named windows are not yet executed.'), links([['Current limitations and workarounds', java + '/blob/master/GETTING_STARTED.md#6-known-limitations-on-this-release']])), source('CQELS4J getting-started guide', java + '/blob/master/GETTING_STARTED.md', '2 December 2026'));
   }
   function Rust() {
     return page('RUST / ' + rustRelease, 'Getting started with CQELS-RS', 'The Rust distribution of the CQELS continuous query engine for RDF and graph streams.', [['install', 'Install crates'], ['examples', 'Run examples'], ['capabilities', 'Capabilities'], ['navigation', 'Crates & documentation'], ['mcp', 'MCP & releases']],
