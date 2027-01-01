@@ -77,12 +77,13 @@ export function createProjectContent(React, Layout, Link, CodeBlock) {
         h('li', null, h('strong', null, 'Live views: '), 'one node shares an RDF stream. Another subscribes, first gets the current records, then every change, and can run continuous queries over them.'),
         h('li', null, h('strong', null, 'Peer queries: '), 'one node asks another a SPARQL query. The answering node decides who may ask and which graphs they may read.'),
         h('li', null, h('strong', null, 'Relay hub: '), 'nodes behind NAT or a firewall reach each other through one node with a public port. Traffic between the two is encrypted end to end: the hub sees who talks to whom, when and how much, but not the content.'))),
-      section('install', '1. Install', p('You need a Java 17+ runtime and two downloads of the same version. Put both files in a new directory and run the commands there:'),
+      section('install', '1. Install', p('You need a Java 17+ runtime and two downloads of the same version. Put both files in a new directory.'),
         links([['Server: cqels-mcp-' + p2pRelease + '-shaded.jar', java + '/releases/tag/v' + p2pRelease], ['Plugin: cqels-p2p-' + p2pRelease + '-plugin.zip', p2p + '/releases/tag/v' + p2pRelease]]),
+        p('To check the plugin first, get SHA256SUMS from its release page too and run shasum -a 256 -c SHA256SUMS. The plugin release is not signed. Then run these commands in the directory:'),
         code('bash', `mkdir cqels
 cp cqels-mcp-${p2pRelease}-shaded.jar cqels/cqels-mcp.jar
 unzip cqels-p2p-${p2pRelease}-plugin.zip
-cp -R cqels-p2p-${p2pRelease}/lib cqels/lib`), p('To check the plugin download, get SHA256SUMS from its release page too and run shasum -a 256 -c SHA256SUMS. This release is not signed.'), note('The plugin is not in the CQELS Maven repository. To embed it in a Java program, build it from source as the depot-fleet example does.')),
+cp -R cqels-p2p-${p2pRelease}/lib cqels/lib`), note('The plugin is not in the CQELS Maven repository. To embed it in a Java program, build it from source as the depot-fleet example does.')),
       section('try', '2. Try a hub and two nodes', p('The example runs three servers on your machine. Node A shares a stream, and node B follows it through the hub and asks A a query. It needs Git, Bash, Java and curl.'),
         code('bash', `git clone --branch v${p2pRelease} ${p2p}.git
 CQELS_HOME=$PWD/cqels cqels-p2p/examples/two-nodes/start-local.sh`), p('When it prints “Running”, run the check in a second terminal, in the same directory. Each step that works prints a line that starts with “ok:”.'),
