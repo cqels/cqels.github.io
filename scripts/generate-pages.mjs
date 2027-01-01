@@ -2,7 +2,7 @@
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 export const routes = {
   '/': ['CQELS — Continuous Query Evaluation over Linked Streams', 'Explore CQELS4J for Java, CQELS-RS for Rust, and SSR neural-symbolic stream reasoning research. Guides, examples, APIs and reproducible artifacts.'],
-  '/docs': ['Documentation — CQELS', 'Choose Java, Rust or the SSR-AAAI21 research demo. Find setup guides, query specifications, APIs and examples.'],
+  '/docs': ['Documentation — CQELS', 'Choose Java, Rust, the P2P plugin or the SSR-AAAI21 research demo. Find setup guides, query specifications, APIs and examples.'],
   '/docs/getting-started': ['Java getting started — CQELS4J', 'Install CQELS4J with anonymous Maven access, run a continuous query and explore Java modules and release limitations.'],
   '/docs/rust': ['Rust getting started — CQELS-RS', 'Install CQELS Rust crates, run windowing and reasoning examples, explore API documentation and verify MCP binaries.'],
   '/docs/p2p': ['Connect nodes with CQELS P2P — CQELS4J', 'Connect CQELS Java nodes directly to each other: live views of remote streams, peer SPARQL queries and a relay hub for nodes behind NAT.'],

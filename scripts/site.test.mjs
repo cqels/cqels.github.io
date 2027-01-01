@@ -37,7 +37,7 @@ test('every route has a static entry point, canonical URL, assets and router reg
   for (const route of Object.keys(routes)) {
     const html = readFileSync(route === '/' ? 'index.html' : '.' + route + '/index.html', 'utf8');
     assert(html.includes(`href="https://cqels.github.io${route}"`), route + ': canonical');
-    assert(bundle.includes(`path:"${route}"`), route + ': router');
+    assert(bundle.includes(`c.jsx(Sn,{path:"${route}",component:`), route + ': router');
     for (const [, asset] of html.matchAll(/(?:src|href)="(\/[^"#]+)"/g)) assert(existsSync('.' + asset), asset);
   }
   assert(!bundle.includes('2.0.0-alpha.16'));

@@ -15,7 +15,7 @@ const image = 'ghcr.io/cqels/ssr@sha256:a953fe7d3edfc443a94543ee68f805714c7f3d9c
 
 export function createProjectContent(React, Layout, Link, CodeBlock) {
   const h = React.createElement;
-  const p = text => h('p', null, text);
+  const p = (...text) => h('p', null, ...text);
   const link = (label, href) => h(href.startsWith('/') ? Link : 'a', {href}, label);
   const links = entries => h('div', {className: 'cq-links'}, ...entries.map(([label, href]) => h('span', {key: href}, link(label, href))));
   const code = (language, value) => h(CodeBlock, {language, code: value});
@@ -72,32 +72,37 @@ export function createProjectContent(React, Layout, Link, CodeBlock) {
       section('limitations', 'Know the alpha boundaries', p('In this release, reasoning rules do not read the background graph: push ontology statements onto the stream at startup. = and != ignore a language tag, GROUP BY merges keys that differ only in their tag, and MIN, MAX and ORDER BY compare durations as text. A triple in FILTER NOT EXISTS or OPTIONAL whose subject is not yet bound never matches. Property paths run only inside the STREAM block of a single-stream query. MINUS is rejected with a hint to use FILTER NOT EXISTS; named windows are not yet executed. A static read that fails ends the query with an error in its listener: unregister the query, then register it again.'), links([['Current limitations and workarounds', java + '/blob/master/GETTING_STARTED.md#6-known-limitations-on-this-release']])), source('CQELS4J getting-started guide', java + '/blob/master/GETTING_STARTED.md', '1 January 2027'));
   }
   function P2P() {
-    return page('JAVA / PEER-TO-PEER', 'Connect nodes with CQELS P2P', 'A plugin for the Java MCP server that connects CQELS nodes directly to each other. It is an alpha, and off until you enable it.', [['features', 'What it does'], ['install', 'Install'], ['try', 'Try it'], ['use-cases', 'Use cases'], ['security', 'Before you open a port'], ['limits', 'Known limits']],
+    return page('JAVA / PEER-TO-PEER', 'Connect nodes with CQELS P2P', 'A plugin for the Java MCP server that connects CQELS nodes directly to each other. It is an alpha, and off until you enable it.', [['features', 'What it does'], ['install', 'Install'], ['try', 'Try it'], ['run', 'Run your own node'], ['use-cases', 'Use cases'], ['security', 'Before you open a port'], ['limits', 'Known limits']],
       section('features', 'What it does', h('ul', null,
         h('li', null, h('strong', null, 'Live views: '), 'one node shares an RDF stream. Another subscribes, first gets the current records, then every change, and can run continuous queries over them.'),
         h('li', null, h('strong', null, 'Peer queries: '), 'one node asks another a SPARQL query. The answering node decides who may ask and which graphs they may read.'),
-        h('li', null, h('strong', null, 'Relay hub: '), 'nodes behind NAT or a firewall reach each other through one node with a public port. Traffic is encrypted end to end, so the hub sees only ciphertext.'))),
-      section('install', '1. Install', p('You need a Java 17+ runtime and two downloads of the same version. Put both files in one directory and run:'),
+        h('li', null, h('strong', null, 'Relay hub: '), 'nodes behind NAT or a firewall reach each other through one node with a public port. Traffic between the two is encrypted end to end: the hub sees who talks to whom, when and how much, but not the content.'))),
+      section('install', '1. Install', p('You need a Java 17+ runtime and two downloads of the same version. Put both files in a new directory and run the commands there:'),
         links([['Server: cqels-mcp-' + p2pRelease + '-shaded.jar', java + '/releases/tag/v' + p2pRelease], ['Plugin: cqels-p2p-' + p2pRelease + '-plugin.zip', p2p + '/releases/tag/v' + p2pRelease]]),
         code('bash', `mkdir cqels
 cp cqels-mcp-${p2pRelease}-shaded.jar cqels/cqels-mcp.jar
 unzip cqels-p2p-${p2pRelease}-plugin.zip
-cp -R cqels-p2p-${p2pRelease}/lib cqels/lib`), note('The plugin is not in the CQELS Maven repository. To embed it in a Java program, build it from source as the depot-fleet example does.')),
+cp -R cqels-p2p-${p2pRelease}/lib cqels/lib`), p('To check the plugin download, get SHA256SUMS from its release page too and run shasum -a 256 -c SHA256SUMS. This release is not signed.'), note('The plugin is not in the CQELS Maven repository. To embed it in a Java program, build it from source as the depot-fleet example does.')),
       section('try', '2. Try a hub and two nodes', p('The example runs three servers on your machine. Node A shares a stream, and node B follows it through the hub and asks A a query. It needs Git, Bash, Java and curl.'),
-        code('bash', `git clone ${p2p}.git
-CQELS_HOME=$PWD/cqels cqels-p2p/examples/two-nodes/start-local.sh`), p('When it prints “Running”, run the check in a second terminal. Each step that works prints a line that starts with “ok:”.'),
+        code('bash', `git clone --branch v${p2pRelease} ${p2p}.git
+CQELS_HOME=$PWD/cqels cqels-p2p/examples/two-nodes/start-local.sh`), p('When it prints “Running”, run the check in a second terminal, in the same directory. Each step that works prints a line that starts with “ok:”.'),
         code('bash', 'cqels-p2p/examples/two-nodes/try.sh'), links([['How the example works, and a Docker Compose version', p2p + '/blob/main/examples/two-nodes/README.md']])),
-      section('use-cases', '3. Explore the use cases', p('The examples tell one story: a fleet operator with electric-vehicle depots behind NAT.'), h('ul', null,
+      section('run', '3. Run your own node', p('Set ', h('code', null, 'CQELS_P2P_ENABLED=true'), ' and start the server with the class path and options shown in the README. ', h('code', null, 'java -jar'), ' does not load the plugin. The server then offers the tool ', h('code', null, 'p2p_status'), ', and ', h('code', null, 'p2p_query'), ' once you name a peer.'),
+        links([['Start command', p2p + '#run-a-node'], ['Settings', p2p + '/blob/main/docs/CONFIGURATION.md'], ['Deploy a relay hub', p2p + '/blob/main/docs/P2P_RELAY_DEPLOYMENT.md']])),
+      section('use-cases', '4. Explore the use cases', p('The examples tell one story: a fleet operator with electric-vehicle depots behind NAT. They are newer than the release, so run git checkout main in your clone first.'), h('ul', null,
         h('li', null, h('strong', null, 'Cross-depot live analytics: '), 'one depot runs a windowed aggregate, a join with its own stream and an event pattern over another depot’s charger stream.'),
         h('li', null, h('strong', null, 'Federated fleet query: '), 'the head office asks one SPARQL query over its own graph, two depots and an HTTP SPARQL endpoint.'),
         h('li', null, h('strong', null, 'AI agents sharing memory: '), 'two agents have a CQELS memory server each. One follows the other’s event stream and reads the part of its memory the other allows.')),
+        p('The first two embed the engine and the plugin in Java programs, without the MCP server, and need a JDK 17+ and Maven 3.8+. The third uses the directory from step 1.'),
         links([['Live analytics', p2p + '/blob/main/examples/depot-fleet/README.md#use-case-1-cross-depot-live-analytics-runsh-live'], ['Federated query', p2p + '/blob/main/examples/depot-fleet/README.md#use-case-2-federated-fleet-query-runsh-federated'], ['Agents sharing memory', p2p + '/blob/main/examples/agents/README.md']])),
       section('security', 'Before you open a port', h('ul', null,
         h('li', null, 'Set ', h('code', null, 'CQELS_P2P_RELAY_ALLOW'), ' on a hub. Without it, the hub serves any peer that can reach it.'),
+        h('li', null, 'The MCP HTTP endpoint listens on loopback by default. Before you open it, set the server’s bearer token and put TLS in front of it.'),
         h('li', null, 'Shared streams are open to every peer that can reach the node, unless an access policy is active on the server.'),
         h('li', null, 'Peer queries are refused unless you list the asking peer, and read only the graphs you list.'),
+        h('li', null, 'Keep the key file private: whoever has it can pose as the node.'),
         h('li', null, 'Treat answers from peers as untrusted input, for an AI agent as well.')),
-        links([['Security notes', p2p + '/blob/main/SECURITY.md'], ['Deploy a relay hub', p2p + '/blob/main/docs/P2P_RELAY_DEPLOYMENT.md'], ['Settings', p2p + '/blob/main/docs/CONFIGURATION.md']])),
+        links([['Security notes', p2p + '/blob/main/SECURITY.md']])),
       section('limits', 'Known limits', h('ul', null,
         ...['All traffic between nodes behind NAT goes through the hub. There is no hole punching.', 'A shared stream is not stored. After the sharing node restarts, subscribers start again from an empty snapshot.', 'A hub can close the relayed connection of a receiver that reads slowly but steadily.', 'Use the same version on the hub and on every node. Relays of go-libp2p and rust-libp2p do not work with it.'].map(text => h('li', {key: text}, text))),
         links([['All limits', p2p + '/blob/main/docs/P2P_RELAY_DEPLOYMENT.md#6-limits'], ['Compatibility', p2p + '/blob/main/COMPATIBILITY.md'], ['Changelog', p2p + '/blob/main/CHANGELOG.md']])), source('CQELS P2P README', p2p, '1 January 2027'));
@@ -148,7 +153,7 @@ docker run --rm --read-only \\
         h('div', {className: 'cq-compare-wrap'}, h('table', {className: 'cq-compare'}, h('thead', null, h('tr', null, ...['Project', 'Start with', 'Public repository contents'].map(v => h('th', {key: v, scope: 'col'}, v)))), h('tbody', null,
           ...[['CQELS4J', 'Maven / Java examples', 'Guides, examples and release artifacts'], ['CQELS-RS', 'Cargo / MCP binary', 'Documentation, crate examples and artifact verification; no engine workspace'], ['CQELS P2P', 'Plugin zip + Java MCP server', 'Plugin source, guides, examples and releases'], ['SSR-AAAI21', 'Pinned Docker image', 'Fixed inputs, release metadata, provenance and license notices']].map(row => h('tr', {key: row[0]}, ...row.map(v => h('td', {key: v}, v))))))),
         links([['CQELS4J repository', java], ['CQELS-RS repository', rust], ['CQELS P2P repository', p2p], ['SSR-AAAI21 repository', ssr]])),
-      section('related', 'Related repositories', p('Follow the individual repository documentation for status, licensing and setup; these are not interchangeable install targets.'), links([['Legacy CQELS 1.x', 'https://github.com/cqels/CQELS-1.x'], ['Linked Stream Benchmark', 'https://github.com/cqels/LSBench'], ['Stream benchmarks', 'https://github.com/cqels/benchmark'], ['Vision', 'https://github.com/cqels/vision'], ['Fed4Edge', 'https://github.com/cqels/Fed4Edge'], ['SSR components', 'https://github.com/cqels/SSR'], ['All organization repositories', 'https://github.com/cqels']])), source('Current Java and Rust release pages', rust + '/releases'));
+      section('related', 'Related repositories', p('Follow the individual repository documentation for status, licensing and setup; these are not interchangeable install targets.'), links([['Legacy CQELS 1.x', 'https://github.com/cqels/CQELS-1.x'], ['Linked Stream Benchmark', 'https://github.com/cqels/LSBench'], ['Stream benchmarks', 'https://github.com/cqels/benchmark'], ['Vision', 'https://github.com/cqels/vision'], ['Fed4Edge', 'https://github.com/cqels/Fed4Edge'], ['SSR components', 'https://github.com/cqels/SSR'], ['All organization repositories', 'https://github.com/cqels']])), source('Current Java and Rust release pages', rust + '/releases'), source('CQELS P2P release page', p2p + '/releases', '1 January 2027'));
   }
   return {ProjectCards, Docs, Java, Rust, P2P, SSR, ResearchFeature, Ecosystem};
 }
