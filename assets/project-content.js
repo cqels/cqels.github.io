@@ -28,7 +28,7 @@ export function createProjectContent(React, Layout, Link, CodeBlock) {
     ].map(([id, tag, title, desc, href, label, meta]) => h('article', {key: id, className: 'cq-project-card cq-' + id},
       h('span', {className: 'cq-eyebrow'}, tag), h('h3', null, title), p(desc), h('span', {className: 'cq-meta'}, meta), link(label + ' →', href))));
   function ProjectCards() {
-    return h('section', {className: 'cq-content cq-overview'}, h('span', {className: 'cq-eyebrow'}, 'THE CQELS ECOSYSTEM'), h('h2', null, 'Two implementations. A wider research ecosystem.'), p('Choose an implementation for your application, connect several nodes, or read the research behind them.'), cards());
+    return h('section', {className: 'cq-content cq-overview'}, h('span', {className: 'cq-eyebrow'}, 'THE CQELS ECOSYSTEM'), h('h2', null, 'Two implementations. A wider research ecosystem.'), p('Choose an implementation for your application, connect several nodes, or ', link('read the research', '/research'), ' behind CQELS.'), cards());
   }
   const page = (tag, title, intro, toc, ...children) => h(Layout, null,
     h('div', {className: 'cq-content cq-page'}, h('header', {className: 'cq-page-heading'}, h('span', {className: 'cq-eyebrow'}, tag), h('h1', null, title), p(intro)),

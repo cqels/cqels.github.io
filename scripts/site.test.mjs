@@ -40,7 +40,7 @@ test('every route has a static entry point, canonical URL, assets and router reg
     assert(bundle.includes(`c.jsx(Sn,{path:"${route}",component:`), route + ': router');
     for (const [, asset] of html.matchAll(/(?:src|href)="(\/[^"#]+)"/g)) assert(existsSync('.' + asset), asset);
   }
-  for (const [, path] of bundle.matchAll(/(?:path|href):"(\/[^"#]*)/g)) assert(routes[path], 'bundle names an unknown route: ' + path);
+  for (const [, path] of bundle.matchAll(/(?:path|href):["`](\/[^"`#]*)/g)) assert(routes[path], 'bundle names an unknown route: ' + path);
   assert(!bundle.includes('2.0.0-alpha.16'));
   assert(!bundle.includes('configure GitHub Packages authentication'));
   assert(bundle.includes(`Java ${javaRelease} · Rust ${rustRelease}`), 'hero badge names both releases');
