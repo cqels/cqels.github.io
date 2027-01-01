@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-import {createProjectContent, javaRelease, rustRelease} from '../assets/project-content.js';
+import {createProjectContent, javaRelease, rustRelease, p2pRelease} from '../assets/project-content.js';
 import {routes} from './generate-pages.mjs';
 
 // Exercise every content component without adding a production dependency.
@@ -44,6 +44,11 @@ test('every route has a static entry point, canonical URL, assets and router reg
   assert(!bundle.includes('configure GitHub Packages authentication'));
   assert(bundle.includes(`Java ${javaRelease} · Rust ${rustRelease}`), 'hero badge names both releases');
   assert(bundle.includes(`CQELS4J ${javaRelease}`), 'query-language limitations name the Java release');
+});
+test('the P2P page names one version for the plugin and the server it needs', () => {
+  const text = JSON.stringify(content.P2P());
+  for (const file of [`cqels-mcp-${p2pRelease}-shaded.jar`, `cqels-p2p-${p2pRelease}-plugin.zip`]) assert(text.includes(file), file);
+  assert.deepEqual([...new Set(text.match(/2\.0\.0-alpha\.\d+/g))], [p2pRelease]);
 });
 test('JavaScript entry points pass syntax validation', () => {
   for (const file of ['assets/index-ecosystem-20260912.js', 'assets/project-content.js', 'scripts/generate-pages.mjs']) execFileSync(process.execPath, ['--check', file]);
