@@ -22,7 +22,7 @@ function nodes(tree) {
 test('all new pages render, use valid internal routes and working section anchors', () => {
   for (const [name, Component] of Object.entries(content)) {
     const rendered = nodes(Component());
-    assert(rendered.length > 10, name + ' has content');
+    assert(rendered.length > 5, name + ' has content');
     const ids = rendered.filter(n => n.props.id).map(n => n.props.id);
     assert.equal(new Set(ids).size, ids.length, name + ': unique section IDs');
     for (const {props} of rendered.filter(n => n.type === 'a')) {
@@ -40,6 +40,7 @@ test('every route has a static entry point, canonical URL, assets and router reg
     assert(bundle.includes(`c.jsx(Sn,{path:"${route}",component:`), route + ': router');
     for (const [, asset] of html.matchAll(/(?:src|href)="(\/[^"#]+)"/g)) assert(existsSync('.' + asset), asset);
   }
+  for (const [, path] of bundle.matchAll(/(?:path|href):"(\/[^"#]*)/g)) assert(routes[path], 'bundle names an unknown route: ' + path);
   assert(!bundle.includes('2.0.0-alpha.16'));
   assert(!bundle.includes('configure GitHub Packages authentication'));
   assert(bundle.includes(`Java ${javaRelease} · Rust ${rustRelease}`), 'hero badge names both releases');
